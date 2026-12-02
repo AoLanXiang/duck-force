@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="js/dist/bundle.js"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>游玩 · 鸭力欧制造</title>
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"></head>
+<body class="play">
+<header class="top slim"><div class="logo">🦆<small>鸭力欧制造</small></div><nav><a href="index.html">首页</a><a href="editor.html">🛠 造关</a><button id="codeIn">🔢 关卡码</button></nav></header>
+<div id="stage"><canvas id="cv"></canvas>
+  <div id="hud" hidden><span id="hudTime">400</span><span id="hudCoin">🪙0</span><span id="hudForm"></span><button id="btnPause">⏸</button></div>
+  <div id="pad" class="pad"></div>
+</div>
+<div id="screens" class="screens" hidden></div>
+
+<script>
+window.S=__modRequire('ui/shell');
+</script>
+<script>window.APP=new window.Play(document.getElementById('cv'));APP.toMenu();
+document.getElementById('btnPause').onclick=()=>{if(APP.world){APP.world.state=APP.world.state==='pause'?'play':'pause';}};
+document.getElementById('codeIn').onclick=()=>S.codeDialog({title:'输入关卡码',code:'',onImport:c=>{S.libAdd(c);APP.toMenu();S.toast('已导入我的关卡');}});
+if(/code=|ymlv/.test(location.search))document.getElementById('codeIn').click();</script>
+</body></html>

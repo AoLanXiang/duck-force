@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="js/dist/bundle.js"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>造关 · 鸭力欧制造</title>
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/editor.css"></head>
+<body class="editor">
+<header class="top slim"><div class="logo">🛠 造关<small id="courseName">未命名关卡</small></div><nav>
+<button id="bPlay">▶ 试玩</button><button id="bShare">🔗 分享</button><button id="bMenu">☰</button><a href="index.html">✕</a></nav></header>
+<div id="edRoot" class="ed-root">
+  <div id="canvasWrap" class="cv-wrap"><canvas id="edCv"></canvas></div>
+  <div id="palette" class="palette"></div>
+</div>
+<div id="panel" class="side-panel" hidden></div>
+
+<script>
+window.S=__modRequire('ui/shell');
+</script>
+<script>
+const E=new (window.Editor||Editor)(document.getElementById('edCv'),document.getElementById('palette'));
+window.ED=E;
+new window.EdTools(E).layoutMenu(document.getElementById('panel'));
+document.getElementById('bPlay').onclick=()=>{const c=E.course;c.meta.name=E.M.name;location.href='play.html?test=1';sessionStorage.setItem('ylia.test',JSON.stringify(c));};
+document.getElementById('bShare').onclick=()=>S.codeDialog({course:()=>E.course,onImport:c=>E.loadCourse(c)});
+document.getElementById('bMenu').onclick=()=>{const p=document.getElementById('panel');p.hidden=!p.hidden;if(!p.hidden)E.layoutMenu(p);};
+document.getElementById('courseName').textContent=E.M.name;
+</script>
+</body></html>
